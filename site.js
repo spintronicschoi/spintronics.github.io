@@ -17,7 +17,6 @@
         <div class="nav-item${memberPage ? ' active' : ''}">
           <button class="nav-trigger" type="button" aria-expanded="false">Members</button>
           <div class="submenu">
-            <a class="nav-link${active('members.html')}" href="members.html">Overview</a>
             <a class="nav-link${active('current-members.html')}" href="current-members.html">Current Members</a>
             <a class="nav-link${active('former-members.html')}" href="former-members.html">Former Members</a>
           </div>
