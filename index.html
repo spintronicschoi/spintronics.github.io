@@ -73,6 +73,75 @@
     }
   </style>
   <link rel="stylesheet" href="styles.css?v=20261211-3">
+  <style>
+    .home-hero {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+      min-height: clamp(380px, 36vw, 540px);
+      background: #071b33;
+      color: #fff;
+    }
+
+    .home-hero-copy {
+      display: grid;
+      align-content: center;
+      gap: 16px;
+      padding: 36px 24px 36px max(24px, calc((100vw - 1240px) / 2));
+    }
+
+    .home-hero-copy::before {
+      content: "";
+      width: 38px;
+      height: 3px;
+      background: #e55560;
+    }
+
+    .home-hero-copy h1 {
+      margin: 0;
+      font-size: clamp(1.8rem, 3.9vw, 3.85rem);
+      line-height: 1.08;
+      letter-spacing: -.04em;
+      overflow-wrap: anywhere;
+    }
+
+    .home-hero-copy p {
+      margin: 0;
+      color: #d6e0ee;
+      font-size: clamp(.95rem, 1.5vw, 1.15rem);
+      line-height: 1.5;
+    }
+
+    .home-hero-photo {
+      position: relative;
+      min-width: 0;
+    }
+
+    .home-hero-photo img {
+      position: absolute;
+      inset: 0;
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 48%;
+    }
+
+    @media (max-width: 700px) {
+      .home-hero {
+        grid-template-columns: 1fr;
+        min-height: 0;
+      }
+
+      .home-hero-copy {
+        padding: 30px 24px;
+      }
+
+      .home-hero-photo img {
+        position: static;
+        height: auto;
+      }
+    }
+  </style>
 </head>
 <body>
   <nav class="navbar">
@@ -88,10 +157,16 @@
     </div>
   </nav>
 
-  <div class="header page-banner">
-    <h1>Quantum-material-based Spintronics</h1>
-    <p>Exploring 2D magnetism and spin transport</p>
-  </div>
+  <header class="home-hero">
+    <div class="home-hero-copy">
+      <h1>Quantum-material-based Spintronics</h1>
+      <p>Exploring 2D magnetism and spin transport</p>
+    </div>
+    <div class="home-hero-photo">
+      <img src="home-team.jpg" width="4315" height="3067" fetchpriority="high"
+           alt="Research group members together under cherry blossoms at KIST">
+    </div>
+  </header>
 
   <section class="section">
     <h2>Welcome</h2>
