@@ -4,119 +4,87 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Quantum-material Spintronics Group @ KIST | Exploring 2D Magnetism</title>
-  <link rel="stylesheet" href="https://cdn.datatables.net/1.12.1/css/dataTables.bootstrap4.min.css">
+  <link rel="stylesheet" href="styles.css">
   <style>
-    body {
+    .header.members-banner {
+      min-height: 200px;
+      padding: 42px 20px;
+    }
+
+    .members-banner h1 {
+      font-size: clamp(2rem, 5vw, 3.4rem);
+    }
+
+    .profile-group + .profile-group {
+      margin-top: 38px;
+    }
+
+    .profile-group > h2 {
+      margin-bottom: 18px;
+      font-size: clamp(1.25rem, 3vw, 1.65rem);
+    }
+
+    .profile-card {
+      grid-template-columns: 160px minmax(0, 1fr);
+      grid-template-areas: "photo heading" "photo details";
+      grid-template-rows: auto 1fr;
+      gap: 12px 24px;
+      align-items: start;
+    }
+
+    .profile-photo {
+      grid-area: photo;
+      background: var(--line);
+    }
+
+    .profile-heading {
+      grid-area: heading;
+    }
+
+    .section .profile-heading h3 {
       margin: 0;
-      font-family: "Hind", sans-serif;
-      background-color: #f9f9f9;
-      color: #333;
-    }
-    .navbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background-color: #fff;
-      padding: 20px 40px;
-      border-bottom: 3px solid #a51c30;
-      position: sticky;
-      top: 0;
-      z-index: 1000;
-    }
-    .navbar a {
-      margin-left: 20px;
-      text-decoration: none;
-      color: #a51c30;
-      font-weight: bold;
-    }
-    .navbar a:hover {
-      text-decoration: underline;
-    }
-    .header {
-      background-image: url("header-image.jpg");
-      background-size: cover;
-      background-position: center;
-      color: white;
-      padding: 100px 20px 40px;
-      text-align: center;
-    }
-    .header h1 {
-      font-size: 3em;
-      margin: 0 0 10px;
-    }
-    .header p {
-      font-size: 1.3em;
-    }
-    .section {
-      max-width: 1100px;
-      margin: 40px auto;
-      background: white;
-      padding: 30px;
-      border-radius: 8px;
-      box-shadow: 0 0 8px rgba(0,0,0,0.1);
-    }
-    .section h2 {
-      border-left: 4px solid #a51c30;
-      padding-left: 12px;
-    }
-    .news ul {
-      padding-left: 20px;
-    }
-.members-grid {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 20px;
-}
-
-.member-card {
-  display: flex;
-  flex-direction: row;   /* 좌우 배치 */
-  align-items: flex-start;
-  gap: 20px;
-  max-width: 900px;
-}
-
-.member-left {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-}
-
-.member-left img {
-  width: 150px;
-  height: auto;
-  border-radius: 8px;
-  margin-bottom: 10px;
-}
-
-.member-info {
-  flex: 1; /* 오른쪽 영역이 남은 공간 채우도록 */
-}
-    .member-card img {
-      width: 150px;
-      height: auto;
-      border-radius: 8px;
+      font-size: clamp(1.25rem, 3vw, 1.55rem);
+      line-height: 1.2;
     }
 
-    .member-info h4 {
-      margin: 0;
+    .profile-role {
+      margin: 4px 0 0;
+      color: var(--red);
+      font-weight: 700;
     }
 
-    .member-info p {
-      margin: 5px 0 0;
+    .profile-details {
+      grid-area: details;
     }
-    footer {
-      background-color: #fff;
-      text-align: center;
-      margin-top: 40px;
-      padding: 30px;
-      font-size: 0.9em;
-      border-top: 1px solid #ccc;
-      color: #555;
+
+    .profile-interests {
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    @media (max-width: 640px) {
+      .header.members-banner {
+        min-height: 145px;
+        padding: 30px 16px;
+      }
+
+      .profile-card {
+        grid-template-columns: 76px minmax(0, 1fr);
+        grid-template-areas: "photo heading" "details details";
+        gap: 14px;
+      }
+
+      .profile-card .profile-photo {
+        width: 76px !important;
+        height: 93px !important;
+      }
+
+      .profile-heading {
+        align-self: center;
+      }
     }
   </style>
-  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <nav class="navbar">
@@ -130,194 +98,199 @@
     </div>
   </nav>
 
-  <div class="header">
-    <h1>Members</h1>
-    <p> </p>
-  </div>
+  <header class="header members-banner">
+    <h1>Current Members</h1>
+  </header>
 
-  <section class="section">
-    <h2>Members</h2>
+  <main class="section">
+    <section class="profile-group" aria-labelledby="principal-investigator">
+      <h2 id="principal-investigator">Principal Investigator</h2>
+      <article class="member-card profile-card">
+        <img class="profile-photo" src="member1.jpg" alt="" width="160" height="195">
+        <header class="profile-heading">
+          <h3>Dr. Jun Woo Choi</h3>
+          <p class="profile-role">Principal Investigator</p>
+        </header>
+        <div class="member-info profile-details">
+          <p><strong>Professional Experience</strong></p>
+          <p>2024.09 – Present  Professor, KU-KIST Graduate School, Korea University</p>
+          <p>2021.03 – Present  Principal Research Scientist, Center for Semiconductor Technology, KIST</p>
+          <p>2018.09 – 2019.08 Visiting Scholar, Department of Physics, University of California, Berkeley</p>
+          <p>2010.03 – 2021.02  Senior Research Scientist, Center for Spintronics, KIST</p>
+          <p>2008.12 – 2010.02  Research Scientist, Center for Spintronics, KIST</p>
+          <p><strong>Education</strong></p>
+          <p>2008.12 Ph.D., Physics, University of California, Berkeley (advisor: Z. Q. Qiu)</p>
+          <p>2003.02 B.S., Physics, Seoul National University</p>
+          <p><a href="https://scholar.google.com/citations?hl=en&amp;user=zuwBbCsAAAAJ&amp;view_op=list_works&amp;sortby=pubdate" target="_blank">Google Scholar</a></p>
+        </div>
+      </article>
+    </section>
 
-      <h3>Principal Investigator</h3>
-  <div class="members-grid">
-    <div class="member-card">
-         <div class="member-left">
-      <img src="member1.jpg" alt="Dr. Jun Woo Choi" style="width:150px; height:auto;">
-       <h4>Dr. Jun Woo Choi</h4>
-             </div>
-         <div class="member-info">
-            <p><strong>Professional Experience</strong></p>
-            <p>2024.09 – Present 	Professor, KU-KIST Graduate School, Korea University</p>
-            <p>2021.03 – Present 	Principal Research Scientist, Center for Semiconductor Technology, KIST</p>
-            <p>2018.09 – 2019.08	Visiting Scholar, Department of Physics, University of California, Berkeley</p>
-            <p>2010.03 – 2021.02 	Senior Research Scientist, Center for Spintronics, KIST</p>
-            <p>2008.12 – 2010.02 	Research Scientist, Center for Spintronics, KIST</p>
-
-           <p><strong>Education</strong></p>
-        <p>2008.12			Ph.D., Physics, University of California, Berkeley (advisor: Z. Q. Qiu)</p>
-        <p>2003.02			B.S., Physics, Seoul National University</p>
-         <p><a href="https://scholar.google.com/citations?hl=en&user=zuwBbCsAAAAJ&view_op=list_works&sortby=pubdate" target="_blank">https://scholar.google.com/citations?hl=en&user=zuwBbCsAAAAJ&view_op=list_works&sortby=pubdate</a></p>
-      </div>
-    </div>
-  </div>
-
-  <h3>Postdoctoral Researchers</h3>
-
-      <div class="members-grid">
-       <div class="member-card">
-             <div class="member-left">
-        <img src="member3.jpg" alt="Dr. Howon Lee" style="width:150px; height:auto;">
-        <h4>Dr. Howon Lee</h4>
-             </div>
-          <div class="member-info">
-        <p><strong>Professional Experience & Education</strong></p>
-       <p>2023.02 – Present Postdoctoral Researcher, Center for Semiconductor Technology, KIST</p>
-       <p></p>2022.03 – 2023.01 Postdoctoral Researcher, Department of Physics, Yonsei University
-        <p></p>2022.02 Ph.D., Physics, Yonsei University (advisor: Jae Hoon Kim)
-        <p><strong>Research Interests</strong></p>
-       <p>Ultrafast spin dynamics, 2D spintronics</p>
-       </div>
-    </div>
-  </div>
-
-      <div class="members-grid">
-       <div class="member-card">
-             <div class="member-left">
-        <img src="member4.jpg" alt="Dr. Min-Jae Kim" style="width:150px; height:auto;">
-        <h4>Dr. Min-Jae Kim</h4>
-                   </div>
-          <div class="member-info">
-        <p><strong>Professional Experience & Education</strong></p>
-        <p>2024.09 - Postdoctoral Researcher, Center for Semiconductor Technology, KIST</p>
-        <p>2022.03 Postdoctoral Researcher, TU Dresden & Max-Planck Institute of Solid State Research </p>
-        <p>2022 Ph.D., Physics, University of Stuttgart & Max-Planck Institute of Solid State Research</p>
-        <p><strong>Research Interests</strong></p>
-       <p>Ultrafast spectroscopy of quantum materials, focusing on superconductivity, excitonic insulators, and THz nonlinear optics</p>
-        <p>Development of ultrafast optoelectronic devices based on quantum materials</p>
-      </div>
-    </div>
-  </div>
-
-          <div class="members-grid">
-       <div class="member-card">
-             <div class="member-left">
-        <img src="member8.jpg" alt="Dr. Myeongjin Jang" style="width:150px; height:auto;">
-        <h4>Dr. Myeongjin Jang</h4>
-                   </div>
-          <div class="member-info">
-                  <p><strong>Professional Experience & Education</strong></p>
-            <p>2025.02 – Present Postdoctoral Researcher, Center for Semiconductor Technology, KIST</p>
-            <p>2025.02 Ph.D., Physics, Yonsei University (advisor: Kwanpyo Kim)</p>
-            <p>2019.02 B.S., Physics, Yonsei University</p>
-        <p><strong>Research Interests</strong></p>
-       <p>Exploring the relationship between structure and properties in 2D magnetic crystals using transmission electron microscopy</p>
-      </div>
-    </div>
-  </div>
-
-      <div class="members-grid">
-           <div class="member-card">
-                 <div class="member-left">
-        <img src="member5.jpg" alt="Dr. Junghyun Kim" style="width:150px; height:auto;">
-        <h4>Dr. Junghyun Kim</h4>
-                       </div>
-              <div class="member-info">
-        <p><strong>Professional Experience & Education</strong></p>
-                <p>2024.09 - Postdoctoral Researcher, Center for Semiconductor Technology, KIST</p>
-                <p>2024.08 Ph. D., Physics, Seoul National University (Advisor: Prof. Je-Geun Park)</p>
-                <p>2018.02 B.S., Physics, Ewha Womans University</p>
-        <p><strong>Research Interests</strong></p>
-       <p>Electrical transport and magneto-optical measurement of 2D magnetic van der Waals materials and heterostructures</p>
-       <p>Ionic gating effect on 2D magnetism</p>
-      </div>
-    </div>
-  </div>
-
-  <div class="members-grid">
-    <div class="member-card">
-      <div class="member-left">
-        <img src="member10.jpg" alt="Dr. Gyubin Lee">
-        <h4>Dr. Gyubin Lee</h4>
-      </div>
-      <div class="member-info">
-        <p><strong>Professional Experience &amp; Education</strong></p>
-        <p>2018.03 – 2025.02 Ph.D., Physics, KAIST</p>
-        <p>2025.03 – 2025.10 Postdoctoral Researcher, KAIST</p>
-        <p>2025.11 – Present Postdoctoral Researcher, KIST</p>
-        <p><strong>Research Interests</strong></p>
-        <p>TBU</p>
-      </div>
-    </div>
-  </div>
-
-      <h3>Graduate Students</h3>
-  <div class="members-grid">
-    <div class="member-card">
-          <div class="member-left">
-      <img src="member6.jpg" alt="PARK CHAN HYUK" style="width:150px; height:auto;">
-      <h4>PARK CHAN HYUK</h4>
+    <section class="profile-group" aria-labelledby="postdoctoral-researchers">
+      <h2 id="postdoctoral-researchers">Postdoctoral Researchers</h2>
+      <article class="member-card profile-card">
+        <img class="profile-photo" src="member3.jpg" alt="" width="160" height="195">
+        <header class="profile-heading">
+          <h3>Dr. Howon Lee</h3>
+          <p class="profile-role">Postdoctoral Researcher</p>
+        </header>
+        <div class="member-info profile-details">
+          <div class="profile-interests">
+            <p><strong>Research Interests</strong></p>
+            <p>Ultrafast spin dynamics, 2D spintronics</p>
           </div>
-        <div class="member-info">
-      <p><strong>Professional Experience & Education</strong></p>
-           <p>2023.04 ~ 2025.01 Intern Research, Center for Semiconductor, KIST</p>
-          <p>2025.02 - Present M.S&Ph.D Degree Course, KU-KIST Graduate School, Korea University</p>
+          <p><strong>Professional Experience &amp; Education</strong></p>
+          <p>2023.02 – Present Postdoctoral Researcher, Center for Semiconductor Technology, KIST</p>
+          <p>2022.03 – 2023.01 Postdoctoral Researcher, Department of Physics, Yonsei University</p>
+          <p>2022.02 Ph.D., Physics, Yonsei University (advisor: Jae Hoon Kim)</p>
+        </div>
+      </article>
+      <article class="member-card profile-card">
+        <img class="profile-photo" src="member4.jpg" alt="" width="160" height="195">
+        <header class="profile-heading">
+          <h3>Dr. Min-Jae Kim</h3>
+          <p class="profile-role">Postdoctoral Researcher</p>
+        </header>
+        <div class="member-info profile-details">
+          <div class="profile-interests">
+            <p><strong>Research Interests</strong></p>
+            <p>Ultrafast spectroscopy of quantum materials, focusing on superconductivity, excitonic insulators, and THz nonlinear optics</p>
+            <p>Development of ultrafast optoelectronic devices based on quantum materials</p>
+          </div>
+          <p><strong>Professional Experience &amp; Education</strong></p>
+          <p>2024.09 – Postdoctoral Researcher, Center for Semiconductor Technology, KIST</p>
+          <p>2022.03 Postdoctoral Researcher, TU Dresden &amp; Max-Planck Institute of Solid State Research </p>
+          <p>2022 Ph.D., Physics, University of Stuttgart &amp; Max-Planck Institute of Solid State Research</p>
+        </div>
+      </article>
+      <article class="member-card profile-card">
+        <img class="profile-photo" src="member8.jpg" alt="" width="160" height="195">
+        <header class="profile-heading">
+          <h3>Dr. Myeongjin Jang</h3>
+          <p class="profile-role">Postdoctoral Researcher</p>
+        </header>
+        <div class="member-info profile-details">
+          <div class="profile-interests">
+            <p><strong>Research Interests</strong></p>
+            <p>Exploring the relationship between structure and properties in 2D magnetic crystals using transmission electron microscopy</p>
+          </div>
+          <p><strong>Professional Experience &amp; Education</strong></p>
+          <p>2025.02 – Present Postdoctoral Researcher, Center for Semiconductor Technology, KIST</p>
+          <p>2025.02 Ph.D., Physics, Yonsei University (advisor: Kwanpyo Kim)</p>
+          <p>2019.02 B.S., Physics, Yonsei University</p>
+        </div>
+      </article>
+      <article class="member-card profile-card">
+        <img class="profile-photo" src="member5.jpg" alt="" width="160" height="195">
+        <header class="profile-heading">
+          <h3>Dr. Junghyun Kim</h3>
+          <p class="profile-role">Postdoctoral Researcher</p>
+        </header>
+        <div class="member-info profile-details">
+          <div class="profile-interests">
+            <p><strong>Research Interests</strong></p>
+            <p>Electrical transport and magneto-optical measurement of 2D magnetic van der Waals materials and heterostructures</p>
+            <p>Ionic gating effect on 2D magnetism</p>
+          </div>
+          <p><strong>Professional Experience &amp; Education</strong></p>
+          <p>2024.09 – Postdoctoral Researcher, Center for Semiconductor Technology, KIST</p>
+          <p>2024.08 Ph. D., Physics, Seoul National University (Advisor: Prof. Je-Geun Park)</p>
+          <p>2018.02 B.S., Physics, Ewha Womans University</p>
+        </div>
+      </article>
+      <article class="member-card profile-card">
+        <img class="profile-photo" src="member10.jpg" alt="" width="160" height="195">
+        <header class="profile-heading">
+          <h3>Dr. Gyubin Lee</h3>
+          <p class="profile-role">Postdoctoral Researcher</p>
+        </header>
+        <div class="member-info profile-details">
+          <div class="profile-interests">
+            <p><strong>Research Interests</strong></p>
+            <p>TBU</p>
+          </div>
+          <p><strong>Professional Experience &amp; Education</strong></p>
+          <p>2018.03 – 2025.02 Ph.D., Physics, KAIST</p>
+          <p>2025.03 – 2025.10 Postdoctoral Researcher, KAIST</p>
+          <p>2025.11 – Present Postdoctoral Researcher, KIST</p>
+        </div>
+      </article>
+    </section>
+
+    <section class="profile-group" aria-labelledby="graduate-students">
+      <h2 id="graduate-students">Graduate Students</h2>
+      <article class="member-card profile-card">
+        <img class="profile-photo" src="member6.jpg" alt="" width="160" height="195">
+        <header class="profile-heading">
+          <h3>Park Chan Hyuk</h3>
+          <p class="profile-role">Graduate Student</p>
+        </header>
+        <div class="member-info profile-details">
+          <div class="profile-interests">
+            <p><strong>Research Interests</strong></p>
+            <p>Emergent magnetic phenomena in van der Waals heterostructures</p>
+          </div>
+          <p><strong>Professional Experience &amp; Education</strong></p>
+          <p>2023.04 – 2025.01 Intern Research, Center for Semiconductor, KIST</p>
+          <p>2025.02 – Present M.S&amp;Ph.D Degree Course, KU-KIST Graduate School, Korea University</p>
           <p>2020.02 B.S., Physics, Chung-Ang University</p>
-       <p><strong>Research Interests</strong></p>
-       <p>Emergent magnetic phenomena in van der Waals heterostructures</p>
-    </div>
-    </div>
-  </div>
+        </div>
+      </article>
+      <article class="member-card profile-card">
+        <img class="profile-photo" src="member9.jpg" alt="" width="160" height="195">
+        <header class="profile-heading">
+          <h3>Minseok Kwon</h3>
+          <p class="profile-role">Graduate Student</p>
+        </header>
+        <div class="member-info profile-details">
+          <div class="profile-interests">
+            <p><strong>Research Interests</strong></p>
+            <p>Magnetism in 2D van der Waals materials and heterostructures</p>
+          </div>
+          <p><strong>Professional Experience &amp; Education</strong></p>
+          <p>2026.03 – Present M.S. Degree Course, KU-KIST Graduate School, Korea University</p>
+          <p>2026.02 B.S., Semiconductor Physics, Korea University (Sejong Campus)</p>
+        </div>
+      </article>
+    </section>
 
-  <div class="members-grid">
-    <div class="member-card">
-      <div class="member-left">
-        <img src="member9.jpg" alt="Minseok Kwon">
-        <h4>Minseok Kwon</h4>
-      </div>
-      <div class="member-info">
-        <p><strong>Professional Experience &amp; Education</strong></p>
-        <p>2026.03 – Present M.S. Degree Course, KU-KIST Graduate School, Korea University</p>
-        <p>2026.02 B.S., Semiconductor Physics, Korea University (Sejong Campus)</p>
-        <p><strong>Research Interests</strong></p>
-        <p>Magnetism in 2D van der Waals materials and heterostructures</p>
-      </div>
-    </div>
-  </div>
-
-     <h3>Intern</h3>
-  <div class="members-grid">
-    <div class="member-card">
-          <div class="member-left">
-      <img src="member7.jpg" alt="Junpyo Jang" style="width:150px; height:auto;">
-      <h4>Junpyo Jang</h4>
-                </div>
-        <div class="member-info">
-      <p><strong>Professional Experience & Education</strong></p>
-           <p>2025.04 – Present Intern Researcher, Center for Semiconductor Technology, KIST</p>
-           <p>2023.03 – 2025.03 Engineer, Semiconductor R&D Center, Samsung Electronics</p>
-           <p>2017.03 – 2023.02 B.S., Materials Science and Engineering, Korea University, Seoul, Korea</p>
-      <p><strong>Research Interests</strong></p>
-       <p>TBU</p>
-    </div>
-    </div>
-  </div>
-  <div class="members-grid">
-    <div class="member-card">
-      <div class="member-left">
-        <img src="member11.jpg" alt="Kyungho Yu">
-        <h4>Kyungho Yu</h4>
-      </div>
-      <div class="member-info">
-        <p><strong>Professional Experience &amp; Education</strong></p>
-        <p>2026.02 B.S., Physics, Incheon National University</p>
-        <p>2026.11 – Present Intern Research, Center for Semiconductor, KIST</p>
-        <p><strong>Research Interests</strong></p>
-        <p>Molecular Beam Epitaxy (MBE)</p>
-      </div>
-    </div>
-  </div>
-
-     </section>
+    <section class="profile-group" aria-labelledby="research-interns">
+      <h2 id="research-interns">Research Interns</h2>
+      <article class="member-card profile-card">
+        <img class="profile-photo" src="member7.jpg" alt="" width="160" height="195">
+        <header class="profile-heading">
+          <h3>Junpyo Jang</h3>
+          <p class="profile-role">Research Intern</p>
+        </header>
+        <div class="member-info profile-details">
+          <div class="profile-interests">
+            <p><strong>Research Interests</strong></p>
+            <p>TBU</p>
+          </div>
+          <p><strong>Professional Experience &amp; Education</strong></p>
+          <p>2025.04 – Present Intern Researcher, Center for Semiconductor Technology, KIST</p>
+          <p>2023.03 – 2025.03 Engineer, Semiconductor R&amp;D Center, Samsung Electronics</p>
+          <p>2017.03 – 2023.02 B.S., Materials Science and Engineering, Korea University, Seoul, Korea</p>
+        </div>
+      </article>
+      <article class="member-card profile-card">
+        <img class="profile-photo" src="member11.jpg" alt="" width="160" height="195">
+        <header class="profile-heading">
+          <h3>Kyungho Yu</h3>
+          <p class="profile-role">Research Intern</p>
+        </header>
+        <div class="member-info profile-details">
+          <div class="profile-interests">
+            <p><strong>Research Interests</strong></p>
+            <p>Molecular Beam Epitaxy (MBE)</p>
+          </div>
+          <p><strong>Professional Experience &amp; Education</strong></p>
+          <p>2026.02 B.S., Physics, Incheon National University</p>
+          <p>2026.11 – Present Intern Research, Center for Semiconductor, KIST</p>
+        </div>
+      </article>
+    </section>
+  </main>
 
   <footer>
     &copy; Quantum-material Spintronics Group @ KIST – junwoo@kist.re.kr<br>
